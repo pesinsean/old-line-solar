@@ -1,8 +1,12 @@
 # Old Line Solar
 
+[![Test](https://github.com/pesinsean/old-line-solar/actions/workflows/test.yml/badge.svg)](https://github.com/pesinsean/old-line-solar/actions/workflows/test.yml)
+
 Which of two farmland sites in Dorchester County, Maryland is worth building a small solar project on? This is a student study done by a team of six for a Duke course, Introduction to Solar Development (ENERGY 588), in fall 2026. It's a class exercise, not a proposed project.
 
-**[Open the interactive page](https://claude.ai/artifact/AhiWYVy8QKV1CFg6hbG1vC)**
+**[Open the interactive page](https://pesinsean.github.io/old-line-solar/)**
+
+[![The Old Line Solar page: the larger 6.7 MW site has an NPV of $5.9 million and the smaller 2.1 MW site $0.4 million](docs/screenshot.png)](https://pesinsean.github.io/old-line-solar/)
 
 **Answer:** the larger one. It's worth about $5.9 million (net present value at 7%) and earns 11.5% a year. The smaller site is worth about $0.4 million and earns 7.7%. The larger site has three times the capacity, but connecting either one to the grid costs about $1.5 million.
 
@@ -20,6 +24,8 @@ Which of two farmland sites in Dorchester County, Maryland is worth building a s
 ```bash
 node tests/parity.test.js
 ```
+
+The tests need Node.js (CI uses version 22) and no packages.
 
 It compares 1,408 values (cash flow and revenue for every year, NPV and IRR) and then checks 10 other figures. The Excel files aren't included.
 
@@ -51,4 +57,4 @@ Both sites: power sold at 8.5 cents per kWh for 15 years, rising 1.75% a year, t
 - Solar output: NREL PVWatts
 - Contract power price, build cost and running costs: course and team assumptions
 
-The site research, completed Excel models and recommendation come from the team's course project. The course supplied the Excel template. Sean Pesin and Claude built `model.js`, the tests and the web page together after it was finished.
+This draws on a team course project, which used an Excel template from the course. Sean Pesin and Claude built this version together after the project was finished.
