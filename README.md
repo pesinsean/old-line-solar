@@ -51,4 +51,4 @@ Both sites: power sold at 8.5 cents per kWh for 15 years, rising 1.75% a year, t
 - Solar output: NREL PVWatts
 - Contract power price, build cost and running costs: course and team assumptions
 
-The site research, Excel models and recommendation come from the team's course project. Sean Pesin and Claude built `model.js`, the tests and the web page together after it was finished.
+The site research, completed Excel models and recommendation come from the team's course project. The course supplied the Excel template. Sean Pesin and Claude built `model.js`, the tests and the web page together after it was finished.
