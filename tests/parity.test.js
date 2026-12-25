@@ -1,5 +1,5 @@
 // Compares model.js with answers recalculated from the team's two Excel models. Run: node tests/parity.test.js
-const { run } = require('../model.js'),
+const { run, SITES } = require('../model.js'),
   cases = require('./cases.json');
 let n = 0,
   bad = 0,
@@ -37,6 +37,14 @@ cmp('capex', L.capex, 15141.8, 1e-4);
 cmp('large npv, profits taxed', run('large', { taxProfits: true }).npv, 3476.0241550351648, 1e-6);
 cmp('small npv, profits taxed', run('small', { taxProfits: true }).npv, -366.57039532358056, 1e-6);
 cmp('npv at $7.09M interconnection', run('large', { interconnection: 7.09e6 }).npv / 1000, 0, 0.02);
+// Berkeley Lab's 2026 figures: $1.65 per watt and a 25% capacity factor. NPV in $000s, to the nearest $100,000.
+for (const [site, want] of [
+  ['large', 2700],
+  ['small', -600],
+]) {
+  const inputs = { epc: 1.65, kwhYear1: SITES[site].mwAc * 1000 * 8760 * 0.25 };
+  cmp(`${site} with Berkeley Lab inputs`, Math.round(run(site, inputs).npv / 100) * 100, want);
+}
 console.log(
   `${excel[0]} values compared with Excel, worst relative difference ${excel[1].toExponential(1)}; ${n - excel[0]} other figures checked; ${bad} failed`,
 );
